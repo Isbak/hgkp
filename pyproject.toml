@@ -131,8 +131,7 @@ addopts = "--cov=src/hgkp --cov-report=term-missing --cov-report=xml -v"
 source = ["src/hgkp"]
 omit = [
     "*/migrations/*",
-    "*/integrations/sqlalchemy/*",   # optional extra — tested separately
-    "*/extraction/llm.py",           # requires live Anthropic API key
+    "*/integrations/fastapi/app.py",  # dev server entry point — not unit-tested
 ]
 
 # ---------------------------------------------------------------------------

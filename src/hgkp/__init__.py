@@ -29,6 +29,15 @@ from hgkp.stores.query import KnowledgeQuery
 
 __version__ = "0.1.0"
 
+try:
+    from hgkp.integrations.sqlalchemy.store import (
+        SQLAlchemyKnowledgeStore as SQLAlchemyKnowledgeStore,
+    )
+
+    _has_sqlalchemy = True
+except ImportError:
+    _has_sqlalchemy = False
+
 __all__ = [
     "AbstractKnowledgeStore",
     "ApprovalDecision",
@@ -45,4 +54,5 @@ __all__ = [
     "KnowledgeStore",
     "Provenance",
     "ReviewerAssignment",
+    *(["SQLAlchemyKnowledgeStore"] if _has_sqlalchemy else []),
 ]
