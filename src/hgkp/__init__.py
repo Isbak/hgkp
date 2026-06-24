@@ -1,0 +1,48 @@
+"""Human-Gated Knowledge Platform — Python SDK.
+
+Quick start:
+    from hgkp import ApprovalEngine, KnowledgeState
+    from hgkp.stores import InMemoryKnowledgeStore
+    from hgkp.mcp import HGKPMCPServer
+
+    store = InMemoryKnowledgeStore()
+    engine = ApprovalEngine(store=store)
+    server = HGKPMCPServer(engine=engine)
+    server.run()
+"""
+
+from hgkp.approval.engine import ApprovalEngine
+from hgkp.approval.escalation import EscalationConfig
+from hgkp.domain.approval import ApprovalWorkflow, AuditEntry, ReviewerAssignment
+from hgkp.domain.assertion import KnowledgeAssertion
+from hgkp.domain.enums import (
+    ApprovalDecision,
+    AuditAction,
+    EvidenceType,
+    KnowledgeState,
+    KnowledgeStore,
+)
+from hgkp.domain.provenance import Provenance
+from hgkp.stores.base import AbstractKnowledgeStore
+from hgkp.stores.memory import InMemoryKnowledgeStore
+from hgkp.stores.query import KnowledgeQuery
+
+__version__ = "0.1.0"
+
+__all__ = [
+    "AbstractKnowledgeStore",
+    "ApprovalDecision",
+    "ApprovalEngine",
+    "ApprovalWorkflow",
+    "AuditAction",
+    "AuditEntry",
+    "EscalationConfig",
+    "EvidenceType",
+    "InMemoryKnowledgeStore",
+    "KnowledgeAssertion",
+    "KnowledgeQuery",
+    "KnowledgeState",
+    "KnowledgeStore",
+    "Provenance",
+    "ReviewerAssignment",
+]
