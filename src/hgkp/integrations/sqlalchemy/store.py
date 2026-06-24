@@ -66,9 +66,7 @@ class SQLAlchemyKnowledgeStore:
 
     async def delete_assertion(self, assertion_id: str) -> None:
         async with self._session_factory() as session, session.begin():
-            await session.execute(
-                delete(AssertionRow).where(AssertionRow.id == assertion_id)
-            )
+            await session.execute(delete(AssertionRow).where(AssertionRow.id == assertion_id))
 
     # ------------------------------------------------------------------
     # Workflows
@@ -90,9 +88,7 @@ class SQLAlchemyKnowledgeStore:
             row = (await session.execute(stmt)).scalars().first()
             return self._from_workflow_row(row) if row is not None else None
 
-    async def list_workflows(
-        self, state: KnowledgeState | None = None
-    ) -> list[ApprovalWorkflow]:
+    async def list_workflows(self, state: KnowledgeState | None = None) -> list[ApprovalWorkflow]:
         async with self._session_factory() as session:
             stmt = select(WorkflowRow)
             if state is not None:

@@ -80,7 +80,7 @@ async def test_extract_skips_malformed_items() -> None:
     extractor, mock_create = _make_extractor_with_mock()
     payload: list[Any] = [
         {"subject": "Good", "predicate": "p", "object_value": "v"},  # valid
-        {"broken": "no required fields"},                             # missing subject/predicate
+        {"broken": "no required fields"},  # missing subject/predicate
         {"subject": "Also Good", "predicate": "q", "object_value": 42},  # valid
     ]
     mock_create.return_value = _make_response(json.dumps(payload))

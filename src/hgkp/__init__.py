@@ -33,6 +33,7 @@ try:
     from hgkp.integrations.sqlalchemy.store import (
         SQLAlchemyKnowledgeStore as SQLAlchemyKnowledgeStore,
     )
+
     _has_sqlalchemy = True
 except ImportError:
     _has_sqlalchemy = False
@@ -53,5 +54,5 @@ __all__ = [
     "KnowledgeStore",
     "Provenance",
     "ReviewerAssignment",
-    *( ["SQLAlchemyKnowledgeStore"] if _has_sqlalchemy else []),
+    *(["SQLAlchemyKnowledgeStore"] if _has_sqlalchemy else []),
 ]

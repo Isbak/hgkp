@@ -33,9 +33,7 @@ async def sqlalchemy_store() -> AsyncGenerator[SQLAlchemyKnowledgeStore, None]:
     engine = create_async_engine("sqlite+aiosqlite:///:memory:", echo=False)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-    factory: async_sessionmaker[AsyncSession] = async_sessionmaker(
-        engine, expire_on_commit=False
-    )
+    factory: async_sessionmaker[AsyncSession] = async_sessionmaker(engine, expire_on_commit=False)
     yield SQLAlchemyKnowledgeStore(session_factory=factory)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
