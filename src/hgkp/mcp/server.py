@@ -28,6 +28,7 @@ class HGKPMCPServer:
         self._engine = engine
         self._mcp = FastMCP(name)
         self._register_tools()
+        self._register_rdf_tool()
 
     def _register_tools(self) -> None:
         engine = self._engine
@@ -116,6 +117,40 @@ class HGKPMCPServer:
                 domain=domain,
                 subject=subject,
                 expected_predicates=expected_predicates,
+            )
+
+    def _register_rdf_tool(self) -> None:
+        """Conditionally register export_knowledge_graph if hgkp[rdf] is installed."""
+        try:
+            from hgkp.rdf.tools import export_as_knowledge_graph as _export_fn
+        except ImportError:
+            return
+
+        engine = self._engine
+        mcp = self._mcp
+
+        @mcp.tool()
+        async def export_knowledge_graph(
+            domain: str | None = None,
+            state_filter: str = "APPROVED",
+            rdf_format: str = "turtle",
+            include_provenance: bool = True,
+            base_uri: str = "https://hgkp.io/",
+            limit: int = 500,
+        ) -> dict[str, Any]:
+            """Export knowledge assertions as a serialized RDF graph.
+
+            Requires hgkp[rdf]. Supported formats: turtle, trig, n-triples,
+            n-quads, json-ld, n3. Only APPROVED assertions are exported by default.
+            """
+            return await _export_fn(
+                engine=engine,
+                domain=domain,
+                state_filter=state_filter,
+                rdf_format=rdf_format,
+                include_provenance=include_provenance,
+                base_uri=base_uri,
+                limit=limit,
             )
 
     def run(self) -> None:

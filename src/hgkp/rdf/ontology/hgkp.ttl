@@ -1,0 +1,287 @@
+@prefix hgkp:     <https://hgkp.io/vocab#> .
+@prefix hgkpstate: <https://hgkp.io/state/> .
+@prefix hgkpstore: <https://hgkp.io/store/> .
+@prefix hgkpet:   <https://hgkp.io/evidence/> .
+@prefix hgkpad:   <https://hgkp.io/decision/> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+
+# ---------------------------------------------------------------------------
+# Ontology declaration
+# ---------------------------------------------------------------------------
+
+<https://hgkp.io/vocab>
+    a owl:Ontology ;
+    rdfs:label "HGKP Ontology" ;
+    rdfs:comment "Human-Gated Knowledge Platform OWL vocabulary. Subjects are prov:Entity resources; provenance activities are prov:Activity resources conforming to W3C PROV-O." ;
+    owl:versionInfo "0.1.0" .
+
+# ---------------------------------------------------------------------------
+# Classes
+# ---------------------------------------------------------------------------
+
+hgkp:KnowledgeAssertion
+    a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Knowledge Assertion" ;
+    rdfs:comment "A subject-predicate-object triple with provenance, approval state, and lifecycle. Only APPROVED assertions are considered trusted knowledge." .
+
+hgkp:ProvenanceRecord
+    a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Provenance Record" ;
+    rdfs:comment "Records the extraction activity that produced a KnowledgeAssertion. Linked via prov:wasGeneratedBy." .
+
+hgkp:KnowledgeState
+    a owl:Class ;
+    rdfs:label "Knowledge State" ;
+    rdfs:comment "Lifecycle state of a KnowledgeAssertion in the human-approval pipeline." .
+
+hgkp:OntologyDomain
+    a owl:Class ;
+    rdfs:label "Ontology Domain" ;
+    rdfs:comment "A named domain of knowledge (product, risk, process, enterprise_arch). Assertions in the same domain share a named graph." .
+
+hgkp:KnowledgeStore
+    a owl:Class ;
+    rdfs:label "Knowledge Store" ;
+    rdfs:comment "Access-control tier for a KnowledgeAssertion (PUBLIC, INTERNAL, RESTRICTED, DOMAIN)." .
+
+hgkp:EvidenceType
+    a owl:Class ;
+    rdfs:label "Evidence Type" ;
+    rdfs:comment "Type of evidence source from which a KnowledgeAssertion was extracted." .
+
+hgkp:ApprovalDecision
+    a owl:Class ;
+    rdfs:label "Approval Decision" ;
+    rdfs:comment "Human reviewer decision recorded on a ProvenanceRecord." .
+
+# ---------------------------------------------------------------------------
+# Object properties
+# ---------------------------------------------------------------------------
+
+hgkp:subject
+    a owl:ObjectProperty ;
+    rdfs:domain hgkp:KnowledgeAssertion ;
+    rdfs:range owl:Thing ;
+    rdfs:label "subject" ;
+    rdfs:comment "The entity being described — the S in the S-P-O triple." .
+
+hgkp:predicate
+    a owl:ObjectProperty ;
+    rdfs:domain hgkp:KnowledgeAssertion ;
+    rdfs:range rdf:Property ;
+    rdfs:label "predicate" ;
+    rdfs:comment "The relationship or property — the P in the S-P-O triple." .
+
+hgkp:state
+    a owl:ObjectProperty ;
+    rdfs:domain hgkp:KnowledgeAssertion ;
+    rdfs:range hgkp:KnowledgeState ;
+    rdfs:label "state" ;
+    rdfs:comment "Current lifecycle state in the approval pipeline." .
+
+hgkp:ontologyClass
+    a owl:ObjectProperty ;
+    rdfs:domain hgkp:KnowledgeAssertion ;
+    rdfs:range rdfs:Class ;
+    rdfs:label "ontology class" ;
+    rdfs:comment "OWL class this assertion's subject belongs to (e.g., hgkko:product/Product.capability)." .
+
+hgkp:knowledgeStore
+    a owl:ObjectProperty ;
+    rdfs:domain hgkp:KnowledgeAssertion ;
+    rdfs:range hgkp:KnowledgeStore ;
+    rdfs:label "knowledge store" ;
+    rdfs:comment "Access-control tier for this assertion." .
+
+hgkp:reviewedBy
+    a owl:ObjectProperty ;
+    rdfs:domain hgkp:ProvenanceRecord ;
+    rdfs:range prov:Agent ;
+    rdfs:label "reviewed by" ;
+    rdfs:comment "The human reviewer who made the approval decision." .
+
+hgkp:reviewDecision
+    a owl:ObjectProperty ;
+    rdfs:domain hgkp:ProvenanceRecord ;
+    rdfs:range hgkp:ApprovalDecision ;
+    rdfs:label "review decision" ;
+    rdfs:comment "The reviewer's approval decision." .
+
+hgkp:sourceType
+    a owl:ObjectProperty ;
+    rdfs:domain hgkp:ProvenanceRecord ;
+    rdfs:range hgkp:EvidenceType ;
+    rdfs:label "source type" ;
+    rdfs:comment "Type of the evidence source." .
+
+# ---------------------------------------------------------------------------
+# Datatype properties
+# ---------------------------------------------------------------------------
+
+hgkp:confidenceScore
+    a owl:DatatypeProperty ;
+    rdfs:domain hgkp:ProvenanceRecord ;
+    rdfs:range xsd:double ;
+    rdfs:label "confidence score" ;
+    rdfs:comment "Extraction confidence in the range [0.0, 1.0]." .
+
+hgkp:extractionMethod
+    a owl:DatatypeProperty ;
+    rdfs:domain hgkp:ProvenanceRecord ;
+    rdfs:range xsd:string ;
+    rdfs:label "extraction method" ;
+    rdfs:comment "Method identifier used to extract this assertion (e.g., 'llm:claude-sonnet-4-6', 'rule:product-v1')." .
+
+hgkp:sourceUri
+    a owl:DatatypeProperty ;
+    rdfs:domain hgkp:ProvenanceRecord ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "source URI" ;
+    rdfs:comment "URI of the evidence source document or resource." .
+
+hgkp:tag
+    a owl:DatatypeProperty ;
+    rdfs:domain hgkp:KnowledgeAssertion ;
+    rdfs:range xsd:string ;
+    rdfs:label "tag" ;
+    rdfs:comment "Freeform label for filtering and organization. Multiple values allowed." .
+
+hgkp:domain
+    a owl:DatatypeProperty ;
+    rdfs:domain hgkp:KnowledgeAssertion ;
+    rdfs:range xsd:string ;
+    rdfs:label "domain" ;
+    rdfs:comment "Knowledge domain string (product, risk, process, enterprise_arch). Determines named graph placement." .
+
+# ---------------------------------------------------------------------------
+# KnowledgeState individuals (all 9 states)
+# ---------------------------------------------------------------------------
+
+hgkpstate:MISSING
+    a hgkp:KnowledgeState ;
+    rdfs:label "MISSING" ;
+    rdfs:comment "No assertion exists yet for this subject-predicate pair." .
+
+hgkpstate:CANDIDATE_LLM
+    a hgkp:KnowledgeState ;
+    rdfs:label "CANDIDATE_LLM" ;
+    rdfs:comment "Proposed by an LLM extractor. Awaiting human review." .
+
+hgkpstate:CANDIDATE_RULE
+    a hgkp:KnowledgeState ;
+    rdfs:label "CANDIDATE_RULE" ;
+    rdfs:comment "Produced by a deterministic rule extractor. Awaiting human review." .
+
+hgkpstate:CANDIDATE_EXPERT
+    a hgkp:KnowledgeState ;
+    rdfs:label "CANDIDATE_EXPERT" ;
+    rdfs:comment "Provided directly by a trusted domain expert. Awaiting review." .
+
+hgkpstate:UNDER_REVIEW
+    a hgkp:KnowledgeState ;
+    rdfs:label "UNDER_REVIEW" ;
+    rdfs:comment "Submitted for human review. Active reviewer(s) assigned." .
+
+hgkpstate:APPROVED
+    a hgkp:KnowledgeState ;
+    rdfs:label "APPROVED" ;
+    rdfs:comment "Human-approved. This is trusted knowledge in the approved layer." .
+
+hgkpstate:REJECTED
+    a hgkp:KnowledgeState ;
+    rdfs:label "REJECTED" ;
+    rdfs:comment "Rejected by a human reviewer. Available for expert revision." .
+
+hgkpstate:SUPERSEDED
+    a hgkp:KnowledgeState ;
+    rdfs:label "SUPERSEDED" ;
+    rdfs:comment "Replaced by a newer approved assertion." .
+
+hgkpstate:ARCHIVED
+    a hgkp:KnowledgeState ;
+    rdfs:label "ARCHIVED" ;
+    rdfs:comment "Terminal state. No longer active knowledge." .
+
+# ---------------------------------------------------------------------------
+# KnowledgeStore individuals
+# ---------------------------------------------------------------------------
+
+hgkpstore:PUBLIC
+    a hgkp:KnowledgeStore ;
+    rdfs:label "PUBLIC" ;
+    rdfs:comment "Publicly accessible knowledge." .
+
+hgkpstore:INTERNAL
+    a hgkp:KnowledgeStore ;
+    rdfs:label "INTERNAL" ;
+    rdfs:comment "Internal organizational knowledge." .
+
+hgkpstore:RESTRICTED
+    a hgkp:KnowledgeStore ;
+    rdfs:label "RESTRICTED" ;
+    rdfs:comment "Restricted-access knowledge requiring explicit authorization." .
+
+hgkpstore:DOMAIN
+    a hgkp:KnowledgeStore ;
+    rdfs:label "DOMAIN" ;
+    rdfs:comment "Domain-scoped knowledge visible only within a specific domain." .
+
+# ---------------------------------------------------------------------------
+# EvidenceType individuals
+# ---------------------------------------------------------------------------
+
+hgkpet:DOCUMENT
+    a hgkp:EvidenceType ;
+    rdfs:label "DOCUMENT" ;
+    rdfs:comment "Knowledge extracted from a document (PDF, Word, HTML, etc.)." .
+
+hgkpet:WEB
+    a hgkp:EvidenceType ;
+    rdfs:label "WEB" ;
+    rdfs:comment "Knowledge extracted from a web page or web service." .
+
+hgkpet:DATABASE
+    a hgkp:EvidenceType ;
+    rdfs:label "DATABASE" ;
+    rdfs:comment "Knowledge extracted from a structured database." .
+
+hgkpet:EXPERT
+    a hgkp:EvidenceType ;
+    rdfs:label "EXPERT" ;
+    rdfs:comment "Knowledge provided directly by a domain expert." .
+
+hgkpet:SYSTEM
+    a hgkp:EvidenceType ;
+    rdfs:label "SYSTEM" ;
+    rdfs:comment "Knowledge generated by an automated system or rule engine." .
+
+# ---------------------------------------------------------------------------
+# ApprovalDecision individuals
+# ---------------------------------------------------------------------------
+
+hgkpad:APPROVED
+    a hgkp:ApprovalDecision ;
+    rdfs:label "APPROVED" ;
+    rdfs:comment "The reviewer approved the assertion as trusted knowledge." .
+
+hgkpad:REJECTED
+    a hgkp:ApprovalDecision ;
+    rdfs:label "REJECTED" ;
+    rdfs:comment "The reviewer rejected the assertion." .
+
+hgkpad:ESCALATED
+    a hgkp:ApprovalDecision ;
+    rdfs:label "ESCALATED" ;
+    rdfs:comment "The reviewer escalated to a higher review tier." .
+
+hgkpad:DEFERRED
+    a hgkp:ApprovalDecision ;
+    rdfs:label "DEFERRED" ;
+    rdfs:comment "The reviewer deferred the decision." .
