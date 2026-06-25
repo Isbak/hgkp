@@ -204,6 +204,10 @@ class ApprovalEngine:
     async def get_audit_trail(self, assertion_id: str) -> list[AuditEntry]:
         return await self._store.list_audit_entries(assertion_id)
 
+    async def list_assertions(self, query: KnowledgeQuery) -> list[KnowledgeAssertion]:
+        """Query assertions with a KnowledgeQuery filter."""
+        return await self._store.list_assertions(query)
+
     async def list_approved(self, domain: str | None = None) -> list[KnowledgeAssertion]:
         return await self._store.list_assertions(KnowledgeQuery.approved(domain=domain))
 

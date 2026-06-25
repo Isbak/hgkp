@@ -42,9 +42,7 @@ class MyCustomStore:
     async def get_workflow_by_assertion(self, assertion_id: str) -> ApprovalWorkflow | None:
         raise NotImplementedError
 
-    async def list_workflows(
-        self, state: KnowledgeState | None = None
-    ) -> list[ApprovalWorkflow]:
+    async def list_workflows(self, state: KnowledgeState | None = None) -> list[ApprovalWorkflow]:
         raise NotImplementedError
 
     async def append_audit_entry(self, entry: AuditEntry) -> None:

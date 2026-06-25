@@ -38,6 +38,15 @@ try:
 except ImportError:
     _has_sqlalchemy = False
 
+try:
+    from hgkp.rdf.builder import AssertionGraphBuilder as AssertionGraphBuilder
+    from hgkp.rdf.namespaces import HGKPNamespaceConfig as HGKPNamespaceConfig
+    from hgkp.rdf.namespaces import HGKPNamespaces as HGKPNamespaces
+
+    _has_rdf = True
+except ImportError:
+    _has_rdf = False
+
 __all__ = [
     "AbstractKnowledgeStore",
     "ApprovalDecision",
@@ -55,4 +64,5 @@ __all__ = [
     "Provenance",
     "ReviewerAssignment",
     *(["SQLAlchemyKnowledgeStore"] if _has_sqlalchemy else []),
+    *(["AssertionGraphBuilder", "HGKPNamespaceConfig", "HGKPNamespaces"] if _has_rdf else []),
 ]
